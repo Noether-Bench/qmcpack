@@ -76,8 +76,8 @@ inline void assign_vdl(int index,
   lattice_to_cart(jr, d_cart[0]);
   lattice_to_cart(ji, d_cart[1]);
 
-  const ST laplacian_real = laplacian_cart[jr] + band[3] * val_real - two * k_dot(d_cart[1]);
-  const ST laplacian_imag = laplacian_cart[ji] + band[3] * val_imag + two * k_dot(d_cart[0]);
+  const ST laplacian_real = laplacian_cart[jr] - band[3] * val_real + two * k_dot(d_cart[1]);
+  const ST laplacian_imag = laplacian_cart[ji] - band[3] * val_imag - two * k_dot(d_cart[0]);
 
   TT* restrict psi           = result_buf_ptr;
   TT* restrict laplacian_psi = result_buf_ptr + orbital_padded_size * 4;

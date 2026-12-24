@@ -338,7 +338,7 @@ void SplineRealToReal<ST>::batch_evaluateVDLandDetRatioGrads(const RefListWithHe
           out_grad_x[index] = staging_pos_iw_ptr[0] * (frame_ptr[0] * g0[index] + frame_ptr[3] * g1[index] + frame_ptr[6] * g2[index]);
           out_grad_y[index] = staging_pos_iw_ptr[0] * (frame_ptr[1] * g0[index] + frame_ptr[4] * g1[index] + frame_ptr[7] * g2[index]);
           out_grad_z[index] = staging_pos_iw_ptr[0] * (frame_ptr[2] * g0[index] + frame_ptr[5] * g1[index] + frame_ptr[8] * g2[index]);
-          out_laplacian[index]  = -staging_pos_iw_ptr[0] * laplacian_cart[index];
+          out_laplacian[index]  = staging_pos_iw_ptr[0] * laplacian_cart[index];
 
           ratio += walker_phi_ptr[index] * slaterInverseRow_iw_ptr[index];
           gradient_sum_x += out_grad_x[index] * slaterInverseRow_iw_ptr[index];

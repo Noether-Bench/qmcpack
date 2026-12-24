@@ -54,8 +54,8 @@ inline void unphased_laplacian(const ST lap[2],
                                ST& lap_imag)
 {
   constexpr ST two(2);
-  lap_real = lap[0] + band[3] * val_real - two * (band[0] * d_im[0] + band[1] * d_im[1] + band[2] * d_im[2]);
-  lap_imag = lap[1] + band[3] * val_imag + two * (band[0] * d_re[0] + band[1] * d_re[1] + band[2] * d_re[2]);
+  lap_real = lap[0] - band[3] * val_real + two * (band[0] * d_im[0] + band[1] * d_im[1] + band[2] * d_im[2]);
+  lap_imag = lap[1] - band[3] * val_imag - two * (band[0] * d_re[0] + band[1] * d_re[1] + band[2] * d_re[2]);
 }
 
 template<typename ST, typename TT>

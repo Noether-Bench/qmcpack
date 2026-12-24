@@ -648,7 +648,7 @@ void SplineComplexToReal<ST>::evaluateVdl(const ParticleSystem& P,
     for (int d = 0; d < 3; d++)
       grad_psi[i][d] = eval_scratch[i + orbitalset_padded_size * (d + 1)];
   for (size_t i = 0; i < wanted_orbital_count; i++)
-    laplacian_psi[i] = eval_scratch[i + orbitalset_padded_size * 4];
+    laplacian_psi[i] = -eval_scratch[i + orbitalset_padded_size * 4];
 }
 
 template<typename ST>
@@ -719,7 +719,7 @@ void SplineComplexToReal<ST>::evaluateVdlMultiPos(const PinnedCoefVector& batch_
       orbital_gradients[i][0] = eval_iw_ptr[i + orbitalset_padded_size];
       orbital_gradients[i][1] = eval_iw_ptr[i + orbitalset_padded_size * 2];
       orbital_gradients[i][2] = eval_iw_ptr[i + orbitalset_padded_size * 3];
-      orbital_laplacians[i]   = eval_iw_ptr[i + orbitalset_padded_size * 4];
+      orbital_laplacians[i]   = -eval_iw_ptr[i + orbitalset_padded_size * 4];
     }
   }
 }
@@ -874,7 +874,7 @@ void SplineComplexToReal<ST>::batch_evaluateVDLandDetRatioGrads(const RefListWit
           out_grad_x[j] = psi_gradient_x[j];
           out_grad_y[j] = psi_gradient_y[j];
           out_grad_z[j] = psi_gradient_z[j];
-          out_laplacian[j]  = -laplacian_psi[j];
+          out_laplacian[j]  = laplacian_psi[j];
 
           ratio += psi[j] * slaterInverseRow_iw_ptr[j];
           gradient_sum_x += psi_gradient_x[j] * slaterInverseRow_iw_ptr[j];

@@ -121,7 +121,7 @@ public:
     {
       const T* pos = coord_ptr + 3 * ir;
       T* row       = sph_harm_ptr + ir * Nlm;
-      evaluate_unnormalized(pos[0], pos[1], pos[2], row, MaxAngular, perLFactor__ptr, perLmFactor__ptr);
+      evaluate_unnormalized(-pos[0], -pos[1], -pos[2], row, MaxAngular, perLFactor__ptr, perLmFactor__ptr);
       scale_components(norm_scale_ptr, Nlm, row);
     }
   }
@@ -162,7 +162,11 @@ public:
     {
       const FactorTables tables{perLFactor__ptr, perLmFactor__ptr, secondFactorL__ptr};
       const T* pos = coord_ptr + 3 * ir;
-      evaluateVdl_impl(pos[0], pos[1], pos[2], sph_harm_vdl_ptr + (ir * Nlm), MaxAngular, tables, norm_scale_ptr, offset);
+      T* row       = sph_harm_vdl_ptr + (ir * Nlm);
+      evaluateVdl_impl(-pos[0], -pos[1], -pos[2], row, MaxAngular, tables, norm_scale_ptr, offset);
+      T* lap_row = component_plane(row, offset, 4);
+      for (size_t i = 0; i < Nlm; i++)
+        lap_row[i] = -lap_row[i];
     }
   }
 
