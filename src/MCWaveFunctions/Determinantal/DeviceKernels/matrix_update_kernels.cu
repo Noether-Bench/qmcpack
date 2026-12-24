@@ -2,6 +2,7 @@
 
 #include "matrix_update_kernels.hpp"
 #include <complex>
+#include <type_traits>
 #include "config.h"
 #include <cuComplex.h>
 #include "decrementByUnit.h"
@@ -15,6 +16,15 @@ namespace CUDA
 using simlib::device::raw_array;
 
 template<typename T>
+__device__ inline T opposite(const T& v)
+{
+  if constexpr (std::is_same_v<T, cuComplex> || std::is_same_v<T, cuDoubleComplex>)
+    return T{-v.x, -v.y};
+  else
+    return -v;
+}
+
+template<typename T>
 __device__ inline void unpackGradLapColumn(const T* __restrict__ phi_src,
                                            const size_t phi_vdl_stride,
                                            const int column_index,
@@ -24,7 +34,7 @@ __device__ inline void unpackGradLapColumn(const T* __restrict__ phi_src,
   dphi_dst[column_index * 3]     = phi_src[column_index + phi_vdl_stride * 2];
   dphi_dst[column_index * 3 + 1] = phi_src[column_index + phi_vdl_stride * 3];
   dphi_dst[column_index * 3 + 2] = phi_src[column_index + phi_vdl_stride * 4];
-  d2phi_dst[column_index]        = phi_src[column_index + phi_vdl_stride];
+  d2phi_dst[column_index]        = opposite<T>(phi_src[column_index + phi_vdl_stride]);
 }
 
 template<typename T, int TILE_COLS>

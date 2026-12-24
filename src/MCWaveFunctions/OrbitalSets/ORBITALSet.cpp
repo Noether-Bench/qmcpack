@@ -173,6 +173,8 @@ void OrbitalSetT<T>::batch_evaluateVDLandDetRatioGrads(const RefListWithHead<Orb
     ratio_values[iw] = simd::dot(inverseRowPtrs[iw], phi_v.data(), requested_orbitals);
     particle_gradient[iw]  = simd::dot(inverseRowPtrs[iw], grad_vals.data(), requested_orbitals) / ratio_values[iw];
 
+    for (size_t orbital_index = 0; orbital_index < requested_orbitals; orbital_index++)
+      lapl_vals[orbital_index] = -lapl_vals[orbital_index];
     for (size_t cart_axis = 0; cart_axis < DIM; cart_axis++)
     {
       ValueType* grad_comp_out = batch_vdl_arr.ptr_at(cart_axis + 2, iw, 0);

@@ -34,7 +34,7 @@ inline void scatter_orbital_derivs(const T* __restrict__ packed_vdl,
   grad_dst[col * 3]     = packed_vdl[col + packed_stride * 2];
   grad_dst[col * 3 + 1] = packed_vdl[col + packed_stride * 3];
   grad_dst[col * 3 + 2] = packed_vdl[col + packed_stride * 4];
-  lap_dst[col]          = packed_vdl[col + packed_stride];
+  lap_dst[col]          = -packed_vdl[col + packed_stride];
 }
 
 /// subtract one from an entry in place
