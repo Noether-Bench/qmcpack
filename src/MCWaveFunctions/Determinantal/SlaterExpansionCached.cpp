@@ -350,9 +350,9 @@ static void contract_block_gradients(const int nw,
     for (uint32_t i = 0; i < nconfigs; i++)
     {
       psi_partial += block_value_ptr_list_ptr[iw][i] * Coeff_cross_ptr_list_ptr[iw][i];
-      partial_grad_x += Coeff_cross_ptr_list_ptr[iw][i] * batch_grads_ptr[(iw) * nconfigs + i];
-      partial_grad_y += Coeff_cross_ptr_list_ptr[iw][i] * batch_grads_ptr[(nw + iw) * nconfigs + i];
-      partial_grad_z += Coeff_cross_ptr_list_ptr[iw][i] * batch_grads_ptr[(2 * nw + iw) * nconfigs + i];
+      partial_grad_x -= Coeff_cross_ptr_list_ptr[iw][i] * batch_grads_ptr[iw * nconfigs + i];
+      partial_grad_y -= Coeff_cross_ptr_list_ptr[iw][i] * batch_grads_ptr[(nw + iw) * nconfigs + i];
+      partial_grad_z -= Coeff_cross_ptr_list_ptr[iw][i] * batch_grads_ptr[(2 * nw + iw) * nconfigs + i];
     }
     orb_mat_list_ptr[iw]            = psi_partial;
     move_grad_list_ptr[iw]          = partial_grad_x;

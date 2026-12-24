@@ -131,7 +131,7 @@ void MultiDetExpansion::sortAndTabulateDets(const int base_det_id,
   auto& base_det_occup_ref(*base_det_occup);
   base_det_occup_ref.resize(ParticleCount);
   for (size_t i = 0; i < ParticleCount; i++)
-    base_det_occup_ref[i] = input_configs[base_det_id].occupied_flags[i];
+    base_det_occup_ref[i] = input_configs[base_det_id].occupied_flags[i] + 1;
 
   {
     ScopedWallTimer timer_scope_guard(toDevice_timer);

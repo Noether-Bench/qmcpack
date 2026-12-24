@@ -63,7 +63,7 @@ static void syncAllFromDevice(const RefList<T>& walker_list)
     walker_list[iw].get().syncFromDevice();
 }
 
-/// pair table of every walker: dots of rows of Ainv with rows of psi
+/// pair table of every walker from rows of Ainv and rows of psi
 static void fillPairTables(const size_t nw,
                            const size_t species_pair_total,
                            const int* first,
@@ -94,7 +94,7 @@ static void fillPairTables(const size_t nw,
       ValueType pair_accum = 0.0;
       for (uint32_t ind = 0; ind < num; ind++)
         pair_accum += orb_mat_inv_row[ind] * orb_mat_row[ind];
-      pair_table_row[I] = pair_accum;
+      pair_table_row[I] = -pair_accum;
     }
 }
 
@@ -353,7 +353,7 @@ static void gatherOccupiedAndRatios(const int nw,
     #pragma omp parallel for reduction(+ : detRatio)
     for (uint32_t jc = 0; jc < ParticleCount; jc++)
     {
-      const size_t J             = detConfigsOcc_ptr[jc];
+      const size_t J             = detConfigsOcc_ptr[jc] - 1;
       orbVal_temp_list_ptr[iw][jc] = orbVal_list_devptr[iw][J];
       size_t ic                  = jc * orbMatInv_cols;
       detRatio += (orbMatInv_temp_list_devptr[iw] + LocalRowIndex)[ic] * orbVal_temp_list_ptr[iw][jc];
@@ -658,7 +658,7 @@ static void gatherOccupiedRatiosAndGrads(const int nw,
     #pragma omp parallel for reduction(+ : refRatioGrad_local)
     for (uint32_t i = 0; i < ParticleCount; i++)
     {
-      const size_t J            = detConfigsOcc_ptr[i];
+      const size_t J            = detConfigsOcc_ptr[i] - 1;
       orbVal_temp_list_ptr[iw][i] = orbVal_list_devptr[iw][J];
       refRatioGrad_local += orbMatInv_temp_list_devptr[iw][i * orbMatInv_cols + LocalRowIndex] * orbGrad_list_ptr[iw][J];
     }
@@ -831,7 +831,7 @@ void MultiDetExpansion::batch_computeDetsAndGradsForParticleMove(
 
         for (uint32_t i = 0; i < ParticleCount; i++)
         {
-          const size_t J            = detConfigsOcc_ptr[i];
+          const size_t J            = detConfigsOcc_ptr[i] - 1;
           orbVal_temp_list_ptr[iw][i] = orbGrad_list_ptr[iw][J][cart_axis];
         }
       }
@@ -845,7 +845,7 @@ void MultiDetExpansion::batch_computeDetsAndGradsForParticleMove(
           is_device_ptr(TransOrbMat_list_devptr)
       for (uint32_t iw = 0; iw < nw; iw++)
       {
-        ref_det_grad_list_ptr[iw] = refRatioGrad_list_ptr[iw][cart_axis] / moveRatio_list_ptr[iw];
+        ref_det_grad_list_ptr[iw] = -refRatioGrad_list_ptr[iw][cart_axis] / moveRatio_list_ptr[iw];
         for (uint32_t i = 0; i < OrbitalTotal; i++)
           TransOrbMat_list_devptr[iw][i * TransOrbMat_num_cols + LocalRowIndex] = orbGrad_list_ptr[iw][i][cart_axis];
       }
@@ -959,7 +959,7 @@ static void gatherGradAxisAndRatio(const int nw,
   for (uint32_t iw = 0; iw < nw; iw++)
     for (uint32_t i = 0; i < ParticleCount; i++)
     {
-      size_t J                  = detConfigsOcc_ptr[i];
+      size_t J                  = detConfigsOcc_ptr[i] - 1;
       orbVal_temp_list_ptr[iw][i] = orbGradMat_list_ptr[iw][LocalRowIndex * orbGradMat_cols + J][cart_axis];
     }
 
@@ -971,11 +971,11 @@ static void gatherGradAxisAndRatio(const int nw,
     #pragma omp parallel for reduction(+ : ratioGrad_local)
     for (uint32_t i = 0; i < ParticleCount; i++)
     {
-      size_t J = detConfigsOcc_ptr[i];
+      size_t J = detConfigsOcc_ptr[i] - 1;
       ratioGrad_local += orbMatInv_list_devptr[iw][i * orbMatInv_cols + LocalRowIndex] *
           orbGradMat_list_ptr[iw][LocalRowIndex * orbGradMat_cols + J][cart_axis];
     }
-    ratioGrad_list_ptr[iw]     = ratioGrad_local;
+    ratioGrad_list_ptr[iw]     = -ratioGrad_local;
     pivot_scale_list_ptr[iw] = ValueType(-1) / ratioGrad_local;
   }
 }
@@ -1151,7 +1151,7 @@ void MultiDetExpansion::batch_refreshRatios(const DeviceVector<ValueType*>& rati
         const int col              = a == 0 && lead < 0 ? ~lead : fields[a * ext_det_count];
         const ValueType* table_row = pair_table_list_ptr[iw] + col * pair_table_width;
         for (unsigned i = 0; i < EXCITATION_DEPTH; i++)
-          minor[i * EXCITATION_DEPTH + a] = table_row[fields[(EXCITATION_DEPTH + i) * ext_det_count]];
+          minor[i * EXCITATION_DEPTH + a] = -table_row[fields[(EXCITATION_DEPTH + i) * ext_det_count]];
       }
       ratio_out_list_ptr[iw][det_base_index + count] = (lead < 0 ? WorkFloatType(-1) : WorkFloatType(1)) *
           ratio_out_list_ptr[iw][0] * minorDeterminant<EXCITATION_DEPTH>(minor);

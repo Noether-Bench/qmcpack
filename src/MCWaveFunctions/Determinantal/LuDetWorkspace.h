@@ -122,7 +122,7 @@ struct LuDetWorkspace
     typename std::vector<T>::iterator d = M.begin();
     for (int i = 0; i < n; i++)
       for (int j = 0; j < n; j++)
-        *(d++) = synced_table(*(it + n + j), *(it + i));
+        *(d++) = -synced_table(*(it + n + j), *(it + i));
     return LuDetValue(M.data(), n, n, LuPivots.data());
   }
 };
