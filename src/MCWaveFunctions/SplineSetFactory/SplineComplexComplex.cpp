@@ -800,7 +800,7 @@ void SplineComplexComplex<ST>::batch_evaluateVDLandDetRatioGrads(const RefListWi
         for (int j = first_complex_index; j < last_complex_index; j++)
         {
           walker_phi_ptr[j]                  = psi[j];
-          walker_phi_ptr[phi_vdl_stride + j] = orbital_iw_ptr[orbitalset_padded_size * 4 + j];
+          walker_phi_ptr[phi_vdl_stride + j] = -orbital_iw_ptr[orbitalset_padded_size * 4 + j];
           for (int cart_axis = 0; cart_axis < 3; cart_axis++)
             walker_phi_ptr[phi_vdl_stride * (cart_axis + 2) + j] = orbital_iw_ptr[orbitalset_padded_size * (cart_axis + 1) + j];
         }

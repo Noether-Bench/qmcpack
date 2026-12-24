@@ -874,7 +874,7 @@ void SplineComplexToReal<ST>::batch_evaluateVDLandDetRatioGrads(const RefListWit
           out_grad_x[j] = psi_gradient_x[j];
           out_grad_y[j] = psi_gradient_y[j];
           out_grad_z[j] = psi_gradient_z[j];
-          out_laplacian[j]  = laplacian_psi[j];
+          out_laplacian[j]  = -laplacian_psi[j];
 
           ratio += psi[j] * slaterInverseRow_iw_ptr[j];
           gradient_sum_x += psi_gradient_x[j] * slaterInverseRow_iw_ptr[j];
