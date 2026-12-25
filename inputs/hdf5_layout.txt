@@ -1,0 +1,82 @@
+# Groups and datasets of the cusp_entry files (HDF5). <n> is a ordinal rhs_object is appended to the name before it.
+# plane-wave orbitals
+  /program_info                                                       # group
+  /program_info/code                                                  # scalar
+  /program_info/version                                               # 1-d array
+  /ion_block                                                             # group
+  /ion_block/species_count                                           # scalar
+  /ion_block/position_keys                                                   # 2-d array
+  /ion_block/species_set_ <n>                                                # group
+  /ion_block/species_set_ <n>/nuclear_z                                  # scalar
+  /ion_block/species_set_ <n>/mass_unit_set                                           # scalar
+  /ion_block/species_set_ <n>/name                                           # scalar
+  /ion_block/species_of_ion                                                 # 1-d array
+  /electron_data                                                         # group
+  /electron_data/charge_density                                                 # group
+  /electron_data/charge_density/reciprocal_vectors                                        # 2-d array
+  /electron_data/charge_density/fft_shape                                            # 1-d array
+  /electron_data/charge_density/spin_ <n>                                       # group
+  /electron_data/charge_density/spin_ <n>/charge_density_g                             # 2-d array
+  /electron_data/bloch_ <n>                                             # group
+  /electron_data/bloch_ <n>/reciprocal_vectors                                    # 2-d array
+  /electron_data/bloch_ <n>/fractional_kpoint                                   # 1-d array
+  /electron_data/bloch_ <n>/spin_ <n>                                   # group
+  /electron_data/bloch_ <n>/spin_ <n>/band_energies                       # 1-d array
+  /electron_data/bloch_ <n>/spin_ <n>/num_band_states                  # scalar
+  /electron_data/bloch_ <n>/spin_ <n>/state_ <n>                        # group
+  /electron_data/bloch_ <n>/spin_ <n>/state_ <n>/plane_coeffs                  # 2-d array
+  /electron_data/bloch_ <n>/walker_weight                                      # scalar
+  /electron_data/kpoint_total                                       # scalar
+  /electron_data/spin_count                                         # scalar
+  /format                                                            # scalar
+  /expanded_cell                                                         # group
+  /expanded_cell/base_axes                                       # 2-d array
+  /version                                                           # 1-d array
+# Gaussian orbitals and slater_member expansions
+  /PeriodicBox                                                              # group
+  /PeriodicBox/CellAxes                                               # 2-d array
+  /TWISTS_0                                                            # group
+  /TWISTS_0/mo_matrix_ <n>                                              # 2-d array
+  /IsMultiDeterminant                                                          # group
+  /IsMultiDeterminant/CI_UpStrings                                                 # 2-d array
+  /IsMultiDeterminant/CI_DownStrings                                                  # 2-d array
+  /IsMultiDeterminant/Amplitude                                                    # 1-d array
+  /IsMultiDeterminant/Amplitude_imag                                               # 1-d array
+  /IsMultiDeterminant/NbDeterminants                                                    # scalar
+  /IsMultiDeterminant/NbBits                                                    # scalar
+  /IsMultiDeterminant/det_state_count                                                   # scalar
+  /PBC                                                               # group
+  /PBC/PBC                                                           # scalar
+  /Cell_Twist                                                       # group
+  /Cell_Twist/PointFrame                                                 # 2-d array
+  /Cell_Twist/mo_matrix_ <n>                                         # 2-d array
+  /Cell_Twist/mo_matrix_raw_ <n>                                # 2-d array
+  /ion_block/species_set_ <n>/charge_unit_set                                         # scalar
+  /basis_name                                                          # group
+  /basis_name/NbSpecies                                               # scalar
+  /basis_name/centerBasis <n>                                       # group
+  /basis_name/centerBasis <n>/NbShellGroups                         # scalar
+  /basis_name/centerBasis <n>/azimuthal                               # scalar
+  /basis_name/centerBasis <n>/shellGroup <n>                        # group
+  /basis_name/centerBasis <n>/shellGroup <n>/NbRadialFunctions              # scalar
+  /basis_name/centerBasis <n>/shellGroup <n>/l                      # scalar
+  /basis_name/centerBasis <n>/shellGroup <n>/n                      # scalar
+  /basis_name/centerBasis <n>/shellGroup <n>/radial_functions           # group
+  /basis_name/centerBasis <n>/shellGroup <n>/radial_functions/RadialEntry <n> # group
+  /basis_name/centerBasis <n>/shellGroup <n>/radial_functions/RadialEntry <n>/radial_weight # scalar
+  /basis_name/centerBasis <n>/shellGroup <n>/radial_functions/RadialEntry <n>/exponent # scalar
+  /basis_name/centerBasis <n>/shellGroup <n>/rid                    # scalar
+  /basis_name/centerBasis <n>/shellGroup <n>/type                   # scalar
+  /basis_name/centerBasis <n>/chemicalSymbol                           # scalar
+  /basis_name/centerBasis <n>/harmonicExpansion                             # scalar
+  /basis_name/centerBasis <n>/radial_node_total                             # scalar
+  /basis_name/centerBasis <n>/grid_rmax                               # scalar
+  /basis_name/centerBasis <n>/grid_rmin                               # scalar
+  /basis_name/centerBasis <n>/axis_type                             # scalar
+  /basis_name/centerBasis <n>/name                                  # scalar
+  /basis_name/centerBasis <n>/apply_norm                            # scalar
+  /basis_name/name                                                     # scalar
+  /value_tags                                                        # group
+  /value_tags/ComplexGate                                              # scalar
+  /value_tags/UnitSet                                                   # scalar
+  /value_tags/spin_component                                                   # scalar

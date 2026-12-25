@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<job_root>
+   <project id="spline_delay8_tmove" index_text="0">
+     
+     <run_option name="driver_mode">walker_driver</run_option>
+   </project>
+   <random seed="643"/>
+   <mcsystem>
+      <periodic_cell>
+         <run_option name="sim_cell" unitid="length_unit">
+                  6.74632230        6.74632230        0.00000000
+                  0.00000000        3.37316115        3.37316115
+                  3.37316115        0.00000000        3.37316115
+         </run_option>
+         <run_option name="pbc_flags">
+            p p p
+         </run_option>
+         <run_option name="product_cutoff"       >    15                 </run_option>
+      </periodic_cell>
+      <species_set name="e" random="yes">
+         <group name="u" size="8" mass_unit_set="1.0">
+            <run_option name="charge_unit_set"              >    -1                    </run_option>
+            <run_option name="mass_unit_set"                >    1.0                   </run_option>
+         </group>
+         <group name="d" size="8" mass_unit_set="1.0">
+            <run_option name="charge_unit_set"              >    -1                    </run_option>
+            <run_option name="mass_unit_set"                >    1.0                   </run_option>
+         </group>
+      </species_set>
+      <species_set name="nuclei0">
+         <group name="C" size="4" mass_unit_set="21894.7135906">
+            <run_option name="charge_unit_set"              >    4                     </run_option>
+            <run_option name="outer_electrons"             >    4                     </run_option>
+            <run_option name="element_z"        >    6                     </run_option>
+            <run_option name="mass_unit_set"                >    21894.7135906            </run_option>
+            <attrib name="position" elem_type="coordArray" condition="0">
+                     0.00000000        0.00000000        0.00000000
+                     1.68658058        1.68658058        1.68658058
+                     3.37316115        3.37316115        0.00000000
+                     5.05974172        5.05974172        1.68658058
+            </attrib>
+         </group>
+      </species_set>
+      <psi_setup name="old_phase" target="e">
+         <orbitalset_collection type="cubicspline" href="orbitals.h5" cell_tiling="2 0 0 0 1 0 0 0 1" phase_index="0" emitter="nuclei0" grid_scale="1.0" precision="double">
+            <orbitalset type="cubicspline" name="orbital_ud" size="8" spin_slot="0"/>
+         </orbitalset_collection>
+         <slater_set>
+           <slater_group multi_walker="yes" delayed_update_size="8">
+               <slater_member orbitalset="orbital_ud"/>
+               <slater_member orbitalset="orbital_ud"/>
+           </slater_group>
+         </slater_set>       
+         <recip_correlator type="One-InteractionArity" name="J1" function="cubicspline" emitter="nuclei0" print="yes">
+            <jastrow_term chemicalSymbol="C" size="8" cusp_value="0.0">
+               <expansion_weights_tag id="eC" type="NdArray">                  
+-0.137281409 -0.1032026175 -0.0857843003 -0.07105398747 -0.05719926375 
+-0.04090373292 -0.0259365816 -0.01321962532
+               </expansion_weights_tag>
+            </jastrow_term>
+         </recip_correlator>
+         <recip_correlator type="Two-InteractionArity" name="J2" function="cubicspline" print="yes">
+            <jastrow_term labelA="u" secondSpecies="u" size="8">
+               <expansion_weights_tag id="uu" type="NdArray">                  
+0.2969700506 0.2407083361 0.1830009217 0.1355563432 0.09514725057 0.06112611044 
+0.03450633959 0.01532305926
+               </expansion_weights_tag>
+            </jastrow_term>
+            <jastrow_term labelA="u" secondSpecies="d" size="8">
+               <expansion_weights_tag id="ud" type="NdArray">                  
+0.4704510359 0.3531940571 0.2579420961 0.1820538307 0.1211946391 0.07487030513 
+0.04028963542 0.01742251234
+               </expansion_weights_tag>
+            </jastrow_term>
+         </recip_correlator>
+      </psi_setup>
+      <walker_hamiltonian name="h0" type="generic" target="e">
+         <pair_energy type="electrostatic" name="ElectronRepulsion" emitter="e" target="e"/>
+         <pair_energy type="electrostatic" name="NucleiRepulsion" emitter="nuclei0" target="nuclei0"/>
+         <pair_energy type="core_potential" name="CorePotential" emitter="nuclei0" psi_setup="old_phase" format="xml">
+            <core_potential chemicalSymbol="C" href="C_PSEUDO.xml"/>
+         </pair_energy>
+         <built_est type="particle_flow" name="particle_flow"/>
+      </walker_hamiltonian>
+   </mcsystem>
+
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+     <built_est name="LocalEnergy" hdf5="no"/>
+     <run_option name="population_size">    16   </run_option>
+     <run_option name="inner_steps">  2 </run_option>
+     <run_option name="equilibrationSteps">  3  </run_option>
+     <run_option name="step_count">  3 </run_option>
+     <run_option name="block_count_target">  3 </run_option>
+     <run_option name="diffusion_dt">  1.0 </run_option>
+     <run_option name="drift_moves">   no </run_option>
+   </mc_stage>
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+     <built_est name="LocalEnergy" hdf5="no"/>
+     <run_option name="population_size">    16   </run_option>
+     <run_option name="inner_steps">  2 </run_option>
+     <run_option name="equilibrationSteps">  3  </run_option>
+     <run_option name="step_count">  3 </run_option>
+     <run_option name="block_count_target">  3 </run_option>
+     <run_option name="diffusion_dt">  0.3 </run_option>
+     <run_option name="drift_moves">   yes </run_option>
+   </mc_stage>
+   <mc_stage restart_save="0" method="dmc" move="single_move">
+     <built_est name="LocalEnergy" hdf5="no"/>
+     <run_option name="population_size"> 16 </run_option>
+     <run_option name="population_resample">   no </run_option>
+     <run_option name="equilibrationSteps">  3 </run_option>
+     <run_option name="diffusion_dt">  0.005 </run_option>
+     <run_option name="step_count">   3 </run_option>
+     <run_option name="block_count_target">  3 </run_option>
+     <run_option name="jump_moves"> yes </run_option>
+   </mc_stage>
+</job_root>

@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<job_root>
+  <project id="positron_single_det" index_text="0">
+    <run_option name="driver_mode"> multi_walker </run_option>
+  </project>  
+  <random seed="384"/>
+  <mcsystem>
+    <species_set name="nuclei0" size="1">
+      <group name="H">
+        <run_option name="charge_unit_set">1</run_option>
+        <run_option name="outer_electrons">1</run_option>
+        <run_option name="element_z">1</run_option>
+      </group>
+      <attrib name="position" elem_type="coordArray">
+        0.0000000000e+00  0.0000000000e+00  0.0000000000e+00
+      </attrib>
+      <attrib name="ion_loop_index" elem_type="nameArray">
+        H
+      </attrib>
+    </species_set>
+    <species_set name="e" random="yes" placement_source="nuclei0">
+      <group name="ue" size="1">
+        <run_option name="charge_unit_set">-1</run_option>
+      </group>
+      <group name="de" size="1">
+        <run_option name="charge_unit_set">-1</run_option>
+      </group>
+      <group name="up" size="1">
+        <run_option name="charge_unit_set">1</run_option>
+      </group>
+    </species_set>
+   </mcsystem>
+   <psi_setup name="old_phase" target="e">
+      <orbitalset_collection name="positron_orbital_set" type="AtomCenteredOrbital" emitter="nuclei0" cuspFix="yes" href="orbitals2.h5">
+        <basis_name name="positron_atomic_basis" transform="yes" > </basis_name>
+        <orbitalset name="orbital2" basis_name="positron_atomic_basis" size="1" >
+          <orbital_fill_mode mode="lowest_fill" />
+          <orbital_weights_tag size="5" spin_slot="0" />
+        </orbitalset>
+      </orbitalset_collection>
+      <orbitalset_collection name="electron_orbital_set" type="AtomCenteredOrbital" emitter="nuclei0" cuspFix="yes" href="orbitals.h5">
+        <basis_name name="electron_atomic_basis" transform="yes"> </basis_name>
+        <orbitalset name="orbital0" basis_name="electron_atomic_basis" size="1" >
+          <orbital_fill_mode mode="lowest_fill" />
+          <orbital_weights_tag size="5" spin_slot="0"/>
+        </orbitalset>
+      </orbitalset_collection>
+      <slater_set>
+        <slater_group delayed_update_size="1">
+          <slater_member orbitalset="orbital0"/>
+          <slater_member orbitalset="orbital0" />
+          <slater_member orbitalset="orbital2" />
+        </slater_group>
+     </slater_set>
+   </psi_setup>
+  <walker_hamiltonian name="h0" type="generic" target="e">
+    <pair_energy name="ElectronRepulsion" type="electrostatic" emitter="e" target="e" physical_flag="true"/>
+    <pair_energy name="NucleiRepulsion" type="electrostatic" emitter="nuclei0" target="nuclei0"/>
+    <pair_energy name="NucleusElectron" type="electrostatic" emitter="nuclei0" target="e"/>
+  </walker_hamiltonian>
+
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+      <built_est name="LocalEnergy" hdf5="no"/>
+      <run_option name="population_size"       > 8 </run_option>
+      <run_option name="block_count_target"              >    3               </run_option>
+      <run_option name="step_count"               >    3               </run_option>
+      <run_option name="inner_steps"            >    2               </run_option>
+      <run_option name="diffusion_dt"            >    0.3             </run_option>
+      <run_option name="equilibrationSteps"         >    3               </run_option>
+   </mc_stage>
+
+</job_root>

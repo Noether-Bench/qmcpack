@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<mcsystem>
+  <psi_setup name="old_phase" target="e">
+    <orbitalset_collection type="AtomCenteredOrbital" name="AtomicBasis" emitter="nuclei0" transform="yes" k_twist="0  0  0" href="orbitals.h5" PeriodicImages="5  5  5">
+      <orbitalset name="spo-ud" size="4">
+        <orbital_fill_mode mode="lowest_fill"/>
+        <orbital_weights_tag size="58" spin_slot="0"/>
+      </orbitalset>
+    </orbitalset_collection>
+    <slater_set>
+      <slater_group>
+        <slater_member orbitalset="spo-ud"/>
+        <slater_member orbitalset="spo-ud"/>
+      </slater_group>
+    </slater_set>
+    <recip_correlator name="J2" type="Two-InteractionArity" function="CubicSpline" print="yes">
+      <jastrow_term size="10" labelA="u" secondSpecies="u">
+        <expansion_weights_tag id="uu" type="NdArray"> 0.2726198673 0.2382882556 0.191149046 0.1526267223 0.1178340401 0.08814433641 0.06174030764 0.04060808611 0.02306229401 0.01148704431</expansion_weights_tag>
+      </jastrow_term>
+      <jastrow_term size="10" labelA="u" secondSpecies="d">
+        <expansion_weights_tag id="ud" type="NdArray"> 0.4876403785 0.3870006073 0.3052499216 0.2356531156 0.1763648544 0.1280752412 0.08803310113 0.05657871895 0.03152970294 0.01539653419</expansion_weights_tag>
+      </jastrow_term>
+    </recip_correlator>
+    <recip_correlator name="J1" type="One-InteractionArity" function="CubicSpline" emitter="nuclei0" print="yes">
+      <jastrow_term size="10" cusp_value="0" chemicalSymbol="C">
+        <expansion_weights_tag id="eC" type="NdArray"> -0.2316893593 -0.2203067146 -0.205106099 -0.1863074006 -0.1635242826 -0.1349684435 -0.1041141946 -0.07348785001 -0.04491397078 -0.02291749679</expansion_weights_tag>
+      </jastrow_term>
+    </recip_correlator>
+  </psi_setup>
+</mcsystem>

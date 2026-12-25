@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<mcsystem>
+<walker_hamiltonian name="h0" type="generic" target="e">
+<pair_energy name="ElectronRepulsion" type="electrostatic" emitter="e" target="e"/>
+<built_est type="pair_corr" name="gr" histogram_bins="200" outermost_radius="9.712825"/>
+</walker_hamiltonian>
+</mcsystem>
