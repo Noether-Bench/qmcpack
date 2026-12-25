@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<job_root>
+   <project id="spline_momentum" index_text="0">
+      
+    <run_option name="driver_mode">walker_driver</run_option>
+   </project>
+   <random seed="86"/>
+   <mcsystem>
+      <periodic_cell>
+         <run_option name="sim_cell" unitid="length_unit">
+                  3.37316115        3.37316115        0.00000000
+                  0.00000000        3.37316115        3.37316115
+                  3.37316115        0.00000000        3.37316115
+         </run_option>
+         <run_option name="pbc_flags">
+            p p p
+         </run_option>
+         <run_option name="product_cutoff"       >    15                 </run_option>
+      </periodic_cell>
+      <species_set name="e" random="yes">
+         <group name="u" size="4" mass_unit_set="1.0">
+            <run_option name="charge_unit_set"              >    -1                    </run_option>
+            <run_option name="mass_unit_set"                >    1.0                   </run_option>
+         </group>
+         <group name="d" size="4" mass_unit_set="1.0">
+            <run_option name="charge_unit_set"              >    -1                    </run_option>
+            <run_option name="mass_unit_set"                >    1.0                   </run_option>
+         </group>
+      </species_set>
+      <species_set name="nuclei0">
+         <group name="C" size="2" mass_unit_set="21894.7135906">
+            <run_option name="charge_unit_set"              >    4                     </run_option>
+            <run_option name="outer_electrons"             >    4                     </run_option>
+            <run_option name="element_z"        >    6                     </run_option>
+            <run_option name="mass_unit_set"                >    21894.7135906            </run_option>
+            <attrib name="position" elem_type="coordArray" condition="0">
+                     0.00000000        0.00000000        0.00000000
+                     1.68658058        1.68658058        1.68658058
+            </attrib>
+         </group>
+      </species_set>
+      <psi_setup name="old_phase" target="e">
+         <orbitalset_collection type="cubicspline" href="orbitals.h5" cell_tiling="1 0 0 0 1 0 0 0 1" phase_index="0" emitter="nuclei0" grid_scale="1.0" precision="double">
+            <orbitalset type="cubicspline" name="orbital_ud" size="4" spin_slot="0"/>
+         </orbitalset_collection>
+         <slater_set>
+           <slater_group>
+               <slater_member orbitalset="orbital_ud"/>
+               <slater_member orbitalset="orbital_ud"/>
+           </slater_group>
+         </slater_set>	      
+         <recip_correlator type="One-InteractionArity" name="J1" function="cubicspline" emitter="nuclei0" print="yes">
+            <jastrow_term chemicalSymbol="C" size="8" cusp_value="0.0">
+               <expansion_weights_tag id="eC" type="NdArray">                  
+-0.2032153051 -0.1625595974 -0.143124599 -0.1216434956 -0.09919771951 -0.07111729038 
+-0.04445345869 -0.02135082917
+               </expansion_weights_tag>
+            </jastrow_term>
+         </recip_correlator>
+         <recip_correlator type="Two-InteractionArity" name="J2" function="cubicspline" print="yes">
+            <jastrow_term labelA="u" secondSpecies="u" size="8">
+               <expansion_weights_tag id="uu" type="NdArray">                  
+0.2797730287 0.2172604155 0.1656172964 0.1216984261 0.083995349 0.05302065936 
+0.02915953995 0.0122402581
+               </expansion_weights_tag>
+            </jastrow_term>
+            <jastrow_term labelA="u" secondSpecies="d" size="8">
+               <expansion_weights_tag id="ud" type="NdArray">                  
+0.4631099906 0.356399124 0.2587895287 0.1829298509 0.1233653291 0.07714708174 
+0.04145899033 0.01690645936
+               </expansion_weights_tag>
+            </jastrow_term>
+         </recip_correlator>
+      </psi_setup>
+      <walker_hamiltonian name="h0" type="generic" target="e">
+         <pair_energy type="electrostatic" name="ElectronRepulsion" emitter="e" target="e"/>
+         <pair_energy type="electrostatic" name="NucleiRepulsion" emitter="nuclei0" target="nuclei0"/>
+         <pair_energy type="core_potential" name="CorePotential" emitter="nuclei0" psi_setup="old_phase" format="xml">
+            <core_potential chemicalSymbol="C" href="C_PSEUDO.xml"/>
+         </pair_energy>
+      </walker_hamiltonian>
+      <measurements>
+         <built_est type="KSpaceOccupation" name="reciprocal_profile"
+                    draw_total="20" max_cutoff="4"/>
+      </measurements>
+   </mcsystem>
+
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+     <built_est name="LocalEnergy" hdf5="no"/>
+     <run_option name="population_size"> 8 </run_option>
+     <run_option name="inner_steps">          1  </run_option>
+     <run_option name="equilibrationSteps">       3  </run_option>
+     <run_option name="step_count">             1  </run_option>
+     <run_option name="block_count_target">            1  </run_option>
+     <run_option name="diffusion_dt">        1.0  </run_option>
+     <run_option name="drift_moves">         no  </run_option>
+   </mc_stage>
+   <mc_stage restart_save="0" method="dmc" move="single_move">
+     <built_est name="LocalEnergy" hdf5="no"/>
+     <run_option name="population_size"> 8 </run_option>
+     <run_option name="equilibrationSteps">       3  </run_option>
+     <run_option name="diffusion_dt">       0.02  </run_option>
+     <run_option name="step_count">             3  </run_option>
+     <run_option name="block_count_target">            3  </run_option>
+     <run_option name="jump_moves">   yes  </run_option>
+   </mc_stage>
+
+</job_root>

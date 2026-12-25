@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<mcsystem>
+  <periodic_cell>
+    <run_option name="sim_cell">
+  3.37316115000000e+00  3.37316115000000e+00  0.00000000000000e+00                     
+  0.00000000000000e+00  3.37316115000000e+00  3.37316115000000e+00                     
+  3.37316115000000e+00  0.00000000000000e+00  3.37316115000000e+00                     
+</run_option>
+    <run_option name="pbc_flags">p p p</run_option>
+    <run_option name="product_cutoff">15</run_option>
+  </periodic_cell>
+  <species_set name="nuclei0" size="2">
+    <group name="C">
+      <run_option name="charge_unit_set">4</run_option>
+      <run_option name="outer_electrons">4</run_option>
+      <run_option name="element_z">6</run_option>
+    </group>
+    <attrib name="position" elem_type="coordArray">
+  0.0000000000e+00  0.0000000000e+00  0.0000000000e+00
+  1.6865805662e+00  1.6865805662e+00  1.6865805662e+00
+</attrib>
+    <attrib name="ion_loop_index" elem_type="nameArray">
+ C C 
+</attrib>
+  </species_set>
+  <species_set name="e" random="yes" placement_source="nuclei0">
+    <group name="u" size="4">
+      <run_option name="charge_unit_set">-1</run_option>
+    </group>
+    <group name="d" size="4">
+      <run_option name="charge_unit_set">-1</run_option>
+    </group>
+  </species_set>
+</mcsystem>

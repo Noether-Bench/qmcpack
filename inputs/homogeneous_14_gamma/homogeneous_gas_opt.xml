@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<job_root>
+<project id="homogeneous_gas_opt" index_text="0">
+<program_info name="run_program" class="single_rank">
+run_description mc_stage run for ExpRadial-Correlator-CoordShift HEG.
+</program_info>
+    <run_option name="driver_mode">walker_driver</run_option>
+</project>
+<random seed="153"/>
+<include href="heg.one_particle.xml"/>
+<mcsystem>
+  <psi_setup name="old_phase" target="e">
+    <orbitalset_collection type="free">
+      <orbitalset name="spo-ud" size="7"/>
+    </orbitalset_collection>
+<slater_set>
+    <slater_group>
+      <slater_member id="up_det" orbitalset="spo-ud"/>
+      <slater_member id="down_det" orbitalset="spo-ud"/>
+    </slater_group>
+</slater_set>
+<recip_correlator name="J2" type="Two-InteractionArity" function="CubicSpline" optimize="yes">
+<jastrow_term labelA="u" secondSpecies="u" size="2">
+<expansion_weights_tag id="uu" type="NdArray" optimize="yes"> 0.8539649773 0.5081210955</expansion_weights_tag>
+</jastrow_term>
+<jastrow_term labelA="u" secondSpecies="d" size="2">
+<expansion_weights_tag id="ud" type="NdArray" optimize="yes"> 1.668843146 0.6688577517</expansion_weights_tag>
+</jastrow_term>
+</recip_correlator>
+</psi_setup>
+</mcsystem>
+<include href="heg.H.xml"/>
+
+
+<rounds max="2">
+ <mc_stage restart_save="0" method="linear" move="single_move" gpu="yes">
+   <run_option name="block_count_target">   5 </run_option>
+   <run_option name="equilibrationsteps"> 1 </run_option>
+   <run_option name="inner_steps"> 2     </run_option>
+   <run_option name="diffusion_dt"> 1.0  </run_option>
+   <run_option name="walkers_per_process">  1 </run_option>
+   <run_option name="draw_total">  5  </run_option>
+   <run_option name="min_walker_fraction">  1e-3 </run_option>
+   <run_option name="drift_moves">   no </run_option>
+   <built_est name="LocalEnergy" hdf5="no"/>
+   <run_option name="MinStrategy">EnergyShiftOnly</run_option>
+ </mc_stage>
+</rounds>
+
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+      <built_est name="LocalEnergy" hdf5="no"/>
+      <run_option name="population_size"             >    1               </run_option>
+      <run_option name="block_count_target"              >    3               </run_option>
+      <run_option name="step_count"               >    3               </run_option>
+      <run_option name="inner_steps"            >    2               </run_option>
+      <run_option name="diffusion_dt"            >    0.3             </run_option>
+      <run_option name="equilibrationSteps"         >    3               </run_option>
+   </mc_stage>
+
+</job_root>

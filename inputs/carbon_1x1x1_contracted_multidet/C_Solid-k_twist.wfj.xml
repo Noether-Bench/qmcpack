@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<mcsystem>
+  <psi_setup name="old_phase" target="e">
+    <orbitalset_collection type="AtomCenteredOrbital" name="AtomicBasis" emitter="nuclei0" transform="yes" k_twist="0  0  0" href="orbitals.h5" PeriodicImages="8  8  8">
+      <orbitalset basis_name="AtomicBasis" name="spo-ud" size="26">
+        <orbital_fill_mode mode="lowest_fill"/>
+        <orbital_weights_tag size="26" spin_slot="0"/>
+      </orbitalset>
+    </orbitalset_collection>
+    <slater_set>
+      <slater_sum optimize="no" orbital_up="spo-ud" orbital_down="spo-ud">
+	      <expansion_list size="213" type="EXPANSION" nca="0" ncb="0" nea="4" neb="4" determinant_state_total="26" min_spacing="1e-20" excitation_order="0" href="orbitals.h5"/>
+      </slater_sum>
+    </slater_set>
+  </psi_setup>
+</mcsystem>

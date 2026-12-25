@@ -1,0 +1,29 @@
+#ifndef SIMLIB_RUNKINDS_H
+#define SIMLIB_RUNKINDS_H
+
+namespace simlib
+{
+enum class MCRunType
+{
+  PLACEHOLDER,
+  VMC,
+  CORRSAMPLE,
+  DMC,
+  RMC,
+  LINEAR_METHOD,
+  WAVEFN_TEST,
+  VARIATIONAL_BATCH,
+  DIFFUSION_BATCH,
+  LINEAR_METHOD_BATCH
+};
+
+enum MCModeEnum
+{
+  PARTICLE_MOVE_MODE,
+  INTERLEAVED_MODE,
+  DEVICE_MODE,
+  MC_MODE_MAX = 8
+};
+
+}
+#endif
