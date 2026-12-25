@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<job_root>
+<project id="lithium_hydride_molecule_pp" index_text="0">
+  <run_option name="driver_mode">walker_driver</run_option>
+</project>
+  <random seed="648"/>
+  <include href="LithiumHydride_pp-one_particle.xml"/>
+  <include href="LithiumHydride_pp-hdf5.wfs.xml"/>
+
+  <walker_hamiltonian name="h0" type="generic" target="e">
+    <pair_energy type="electrostatic" name="ElectronRepulsion" emitter="e" target="e"/>
+    <pair_energy type="electrostatic" name="NucleiRepulsion" emitter="nuclei0" target="nuclei0"/>
+    <pair_energy type="core_potential" name="CorePotential" emitter="nuclei0" psi_setup="old_phase" format="xml">
+      <core_potential chemicalSymbol="H" href="H_PSEUDO.xml"/>
+      <core_potential chemicalSymbol="Li" href="lithium_pseudo_file.xml"/>
+     </pair_energy>
+    <built_est type="particle_flow" name="particle_flow"/>
+   </walker_hamiltonian>
+<init emitter="nuclei0" target="e"/>
+
+
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+      <run_option name="population_size"             > 8 </run_option>
+      <run_option name="block_count_target"              >    3              </run_option>
+      <run_option name="step_count"               >    3            </run_option>
+      <run_option name="inner_steps"            >    2               </run_option>
+      <run_option name="diffusion_dt"            >    0.4             </run_option>
+      <run_option name="equilibrationSteps"         >    3              </run_option>
+   </mc_stage>
+
+</job_root>

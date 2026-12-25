@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<job_root>
+<project id="homogeneous_gas" index_text="0">
+<program_info name="run_program" class="single_rank">
+run_description mc_stage run for ExpRadial-Correlator-CoordShift HEG.
+</program_info>
+    <run_option name="driver_mode">walker_driver</run_option>
+</project>
+<random seed="93"/>
+<include href="heg.one_particle.xml"/>
+<include href="heg.sjb.wfs.xml"/>
+<include href="heg.H.xml"/>
+
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+      <built_est name="LocalEnergy" hdf5="no"/>
+      <run_option name="population_size"             > 8 </run_option>
+      <run_option name="block_count_target"              >    3               </run_option>
+      <run_option name="step_count"               >    3               </run_option>
+      <run_option name="inner_steps"            >    2               </run_option>
+      <run_option name="diffusion_dt"            >    0.3             </run_option>
+      <run_option name="equilibrationSteps"         >    3               </run_option>
+   </mc_stage>
+</job_root>

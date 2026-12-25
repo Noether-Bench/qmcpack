@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<mcsystem>
+  <psi_setup name="old_phase" target="e">
+    <orbitalset_collection type="free">
+      <orbitalset name="spo-ud" size="7"/>
+    </orbitalset_collection>
+<slater_set>
+    <slater_group>
+      <slater_member id="up_det" orbitalset="spo-ud"/>
+      <slater_member id="down_det" orbitalset="spo-ud"/>
+    </slater_group>
+</slater_set>
+<recip_correlator name="J2" type="Two-InteractionArity" function="CubicSpline" optimize="yes">
+<jastrow_term labelA="u" secondSpecies="u" size="5">
+<expansion_weights_tag id="uu" type="NdArray" optimize="yes"> 1.070711605 0.8007940734 0.5536996638 0.2534227771 0.1367602245</expansion_weights_tag>
+</jastrow_term>
+<jastrow_term labelA="u" secondSpecies="d" size="5">
+<expansion_weights_tag id="ud" type="NdArray" optimize="yes"> 1.841049409 1.15635041 0.6935822234 0.3482003193 0.1525416364</expansion_weights_tag>
+</jastrow_term>
+</recip_correlator>
+</psi_setup>
+</mcsystem>

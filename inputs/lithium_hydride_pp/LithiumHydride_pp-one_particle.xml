@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<mcsystem>
+  <species_set name="e">
+    <group name="u" size="1">
+      <run_option name="charge_unit_set">-1</run_option>
+      <attrib name="position" elem_type="coordArray">
+  1.1783023881e+00  9.8713594301e-01  9.5390017863e-01
+</attrib>
+    </group>
+    <group name="d" size="1">
+      <run_option name="charge_unit_set">-1</run_option>
+      <attrib name="position" elem_type="coordArray">
+  6.4018826909e-01  3.2602495054e-01  3.2959087005e-01
+</attrib>
+    </group>
+  </species_set>
+  <species_set name="nuclei0" size="2">
+    <group name="Li">
+      <run_option name="charge_unit_set">1</run_option>
+      <run_option name="outer_electrons">1</run_option>
+      <run_option name="element_z">3</run_option>
+    </group>
+    <group name="H">
+      <run_option name="charge_unit_set">1</run_option>
+      <run_option name="outer_electrons">1</run_option>
+      <run_option name="element_z">1</run_option>
+    </group>
+    <attrib name="position" elem_type="coordArray">
+  0.0000000000e+00  0.0000000000e+00  0.0000000000e+00
+  0.0000000000e+00  0.0000000000e+00  3.0139239778e+00
+</attrib>
+    <attrib name="ion_loop_index" elem_type="nameArray">
+ Li H 
+</attrib>
+  </species_set>
+</mcsystem>
