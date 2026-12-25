@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<job_root>
+  <project id="contracted_periodic_multidet" index_text="0">
+         <run_option name="driver_mode">walker_driver</run_option>
+  </project>
+  <random seed="903"/>
+  <include href="C_Solid-k_twist.cell_geometry_file.xml"/>
+  <include href="C_Solid-k_twist.wfj.xml"/>
+  <walker_hamiltonian name="h0" type="generic" target="e">
+    <pair_energy name="ElectronRepulsion" type="electrostatic" emitter="e" target="e" physical_flag="true"/>
+    <pair_energy name="NucleiRepulsion" type="electrostatic" emitter="nuclei0" target="nuclei0"/>
+    <pair_energy name="CorePotential" type="core_potential" emitter="nuclei0" psi_setup="old_phase" format="xml">
+      <core_potential chemicalSymbol="C" href="C_PSEUDO_ALT.xml"/>
+    </pair_energy>
+  </walker_hamiltonian>
+
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+     <built_est name="LocalEnergy" hdf5="no"/>
+     <run_option name="population_size">    16   </run_option>
+     <run_option name="inner_steps">  2 </run_option>
+     <run_option name="equilibrationSteps">  3  </run_option>
+     <run_option name="step_count">  3 </run_option>
+     <run_option name="block_count_target">  3 </run_option>
+     <run_option name="diffusion_dt">  1.0 </run_option>
+     <run_option name="drift_moves">   no </run_option>
+   </mc_stage>
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+     <built_est name="LocalEnergy" hdf5="no"/>
+     <run_option name="population_size">    16   </run_option>
+     <run_option name="inner_steps">  2 </run_option>
+     <run_option name="equilibrationSteps">  3  </run_option>
+     <run_option name="step_count">  3 </run_option>
+     <run_option name="block_count_target">  3 </run_option>
+     <run_option name="diffusion_dt">  0.3 </run_option>
+     <run_option name="drift_moves">   yes </run_option>
+   </mc_stage>
+   <mc_stage restart_save="0" method="dmc" move="single_move">
+     <built_est name="LocalEnergy" hdf5="no"/>
+     <run_option name="population_size"> 16 </run_option>
+     <run_option name="population_resample">   no </run_option>
+     <run_option name="equilibrationSteps">  3 </run_option>
+     <run_option name="diffusion_dt">  0.005 </run_option>
+     <run_option name="step_count">   3 </run_option>
+     <run_option name="block_count_target">  3 </run_option>
+     <run_option name="jump_moves">  no </run_option>
+   </mc_stage>
+
+</job_root>

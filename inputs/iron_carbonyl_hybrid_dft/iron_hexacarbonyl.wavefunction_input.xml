@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<mcsystem>
+    <psi_setup name="old_phase" target="e">
+    <orbitalset_collection type="AtomCenteredOrbital" name="AtomicBasis" emitter="nuclei0" transform="yes" href="orbitals.h5">
+     <orbitalset name="spo-up" size="39">
+          <orbital_fill_mode mode="lowest_fill"/>
+          <orbital_weights_tag size="411" spin_slot="0"/>
+     </orbitalset>
+     <orbitalset name="spo-dn" size="35">
+          <orbital_fill_mode mode="lowest_fill"/>
+          <orbital_weights_tag size="411" spin_slot="0"/>
+     </orbitalset>
+    </orbitalset_collection>
+    <slater_set>
+     <slater_group>
+        <slater_member orbitalset="spo-up"/>
+        <slater_member orbitalset="spo-dn"/>
+     </slater_group>
+    </slater_set>
+  </psi_setup>
+</mcsystem>

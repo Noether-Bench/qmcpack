@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<job_root>
+  <project id="homogeneous_gas_rpa" index_text="1">
+    <program_info name="run_program" system_kind="molecule_validation" class="single_rank" version="0.2">
+  </program_info>
+    <run_option name="driver_mode">walker_driver</run_option>
+  </project>
+
+  <random seed="175"/>
+
+  <mcsystem>
+    <periodic_cell>
+      <run_option name="rs" condition="54">5.00</run_option>
+      <run_option name="pbc_flags">p p p</run_option>
+      <run_option name="product_cutoff">15</run_option>
+    </periodic_cell>
+    <species_set name="e" random="yes">
+      <group name="u" size="27">
+        <run_option name="charge_unit_set">-1</run_option>
+      </group>
+      <group name="d" size="27">
+        <run_option name="charge_unit_set">-1</run_option>
+      </group>
+    </species_set>
+    <psi_setup name="old_phase" target="e">
+      <orbitalset_collection type="free">
+        <orbitalset name="spo-ud" size="27" k_twist="0.22 0.23 0.24"/>
+      </orbitalset_collection>
+      <slater_set>
+      <slater_group>
+        <slater_member id="up_det" orbitalset="spo-ud"/>
+        <slater_member id="down_det" orbitalset="spo-ud"/>
+      </slater_group>
+      </slater_set>
+      <recip_correlator name="Jee" type="Two-InteractionArity" spin_component="yes" function="rpa">
+      </recip_correlator>
+    </psi_setup>
+    <walker_hamiltonian name="h0" type="generic" target="e">
+      <pair_energy name="ElectronRepulsion" type="electrostatic" emitter="e" target="e"/>
+      
+    </walker_hamiltonian>
+  </mcsystem>
+
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+      <built_est name="LocalEnergy" hdf5="no"/>
+      <run_option name="population_size"             > 4 </run_option>
+      <run_option name="block_count_target"              >    3               </run_option>
+      <run_option name="step_count"               >    3               </run_option>
+      <run_option name="inner_steps"            >    2               </run_option>
+      <run_option name="diffusion_dt"            >    0.3             </run_option>
+      <run_option name="equilibrationSteps"         >    3               </run_option>
+   </mc_stage>
+
+</job_root>

@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<job_root>
+   <project id="spline_kspace_jastrow" index_text="0">
+      
+    <run_option name="driver_mode">walker_driver</run_option>
+   </project>
+   <random seed="51"/>   
+   <mcsystem>
+      <periodic_cell>
+         <run_option name="sim_cell" unitid="length_unit">
+                  3.37316115        3.37316115        0.00000000
+                  0.00000000        3.37316115        3.37316115
+                  3.37316115        0.00000000        3.37316115
+         </run_option>
+         <run_option name="pbc_flags">
+            p p p
+         </run_option>
+         <run_option name="product_cutoff"       >    15                 </run_option>
+      </periodic_cell>
+      <species_set name="e" random="yes">
+         <group name="u" size="4" mass_unit_set="1.0">
+            <run_option name="charge_unit_set"              >    -1                    </run_option>
+            <run_option name="mass_unit_set"                >    1.0                   </run_option>
+         </group>
+         <group name="d" size="4" mass_unit_set="1.0">
+            <run_option name="charge_unit_set"              >    -1                    </run_option>
+            <run_option name="mass_unit_set"                >    1.0                   </run_option>
+         </group>
+      </species_set>
+      <species_set name="nuclei0">
+         <group name="C" size="2" mass_unit_set="21894.7135906">
+            <run_option name="charge_unit_set"              >    4                     </run_option>
+            <run_option name="outer_electrons"             >    4                     </run_option>
+            <run_option name="element_z"        >    6                     </run_option>
+            <run_option name="mass_unit_set"                >    21894.7135906            </run_option>
+            <attrib name="position" elem_type="coordArray" condition="0">
+                     0.00000000        0.00000000        0.00000000
+                     1.68658058        1.68658058        1.68658058
+            </attrib>
+         </group>
+      </species_set>
+      <psi_setup name="old_phase" target="e">
+         <orbitalset_collection type="cubicspline" href="orbitals.h5" cell_tiling="1 0 0 0 1 0 0 0 1" phase_index="0" emitter="nuclei0" grid_scale="1.0" precision="double">
+            <orbitalset type="cubicspline" name="orbital_ud" size="4" spin_slot="0"/>
+         </orbitalset_collection>
+         <slater_set>
+           <slater_group>
+               <slater_member orbitalset="orbital_ud"/>
+               <slater_member orbitalset="orbital_ud"/>
+           </slater_group>
+         </slater_set>	      
+         <recip_correlator type="One-InteractionArity" name="J1" function="cubicspline" emitter="nuclei0" print="yes">
+            <jastrow_term chemicalSymbol="C" size="8" cusp_value="0.0">
+               <expansion_weights_tag id="eC" type="NdArray">                  
+-0.3172516203 -0.2714551466 -0.2368308755 -0.1959509965 -0.149673524 -0.1006788799 
+-0.05799436967 -0.02665568718
+               </expansion_weights_tag>
+            </jastrow_term>
+         </recip_correlator>
+         <recip_correlator type="Two-InteractionArity" name="J2" function="cubicspline" print="yes">
+            <jastrow_term labelA="u" secondSpecies="u" size="8">
+               <expansion_weights_tag id="uu" type="NdArray">                  
+0.1565069657 0.09355554336 0.05545579912 0.03036465466 0.01435568497 0.006079234192 
+0.002239268468 0.0004061168885
+               </expansion_weights_tag>
+            </jastrow_term>
+            <jastrow_term labelA="u" secondSpecies="d" size="8">
+               <expansion_weights_tag id="ud" type="NdArray">                  
+0.3471853819 0.2358509257 0.1524282487 0.09492328518 0.05658982415 0.03179902398 
+0.01573872491 0.006318590212
+               </expansion_weights_tag>
+            </jastrow_term>
+         </recip_correlator>
+         <recip_correlator type="fourier_jastrow" name="Jk" emitter="nuclei0">
+            <jastrow_term kc="4.0" type="One-InteractionArity" point_symmetry="lattice_sym_alt">
+               <expansion_weights_tag id="cG1" type="NdArray">                  
+0.1677864259 0.07820325644 -0.6566847458 -0.02628407681 -0.07400038353 
+0.01567881686 0.03340956598 -0.02233451109
+               </expansion_weights_tag>
+            </jastrow_term>
+            <jastrow_term kc="4.0" type="Two-InteractionArity" point_symmetry="lattice_sym">
+               <expansion_weights_tag id="cG2" type="NdArray">                  
+-0.7187512443 -0.4334973599 -0.04630107772 -0.01242607163 0.00287093506 
+-0.003361327138
+               </expansion_weights_tag>
+            </jastrow_term>
+         </recip_correlator>
+      </psi_setup>
+      <walker_hamiltonian name="h0" type="generic" target="e">
+         <pair_energy type="electrostatic" name="ElectronRepulsion" emitter="e" target="e"/>
+         <pair_energy type="electrostatic" name="NucleiRepulsion" emitter="nuclei0" target="nuclei0"/>
+         <pair_energy type="core_potential" name="CorePotential" emitter="nuclei0" psi_setup="old_phase" format="xml" algorithm="non-walker_driver">
+            <core_potential chemicalSymbol="C" href="C_PSEUDO.xml"/>
+         </pair_energy>
+         <pair_energy name="MPC" type="MPC" emitter="e" target="e" energy_limit="60.0" physical_flag="false"/>
+         <built_est type="particle_flow" name="particle_flow"/>
+      </walker_hamiltonian>
+   </mcsystem>
+   <mc_stage restart_save="0" method="vmc" move="single_move">
+      <built_est name="LocalEnergy" hdf5="no"/>
+      <run_option name="population_size"             > 8 </run_option>
+      <run_option name="block_count_target"              >    3               </run_option>
+      <run_option name="step_count"               >    3               </run_option>
+      <run_option name="inner_steps"            >    2               </run_option>
+      <run_option name="diffusion_dt"            >    0.3             </run_option>
+      <run_option name="equilibrationSteps"         >    3               </run_option>
+   </mc_stage>
+</job_root>

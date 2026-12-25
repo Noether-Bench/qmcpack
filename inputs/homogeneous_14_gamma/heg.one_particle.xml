@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<mcsystem>
+<periodic_cell>
+<run_option name="rs" condition="14">5</run_option>
+<run_option name="pbc_flags">p p p</run_option>
+<run_option name="product_cutoff">6</run_option>
+</periodic_cell>
+<species_set name="e" random="yes">
+<group name="u" size="7">
+<run_option name="charge_unit_set">-1</run_option>
+</group>
+<group name="d" size="7">
+<run_option name="charge_unit_set">-1</run_option>
+</group>
+</species_set>
+</mcsystem>
